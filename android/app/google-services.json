@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "535255824138",
+    "project_id": "pitchain-ac550",
+    "storage_bucket": "pitchain-ac550.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:535255824138:android:c007d2929a373ddaef2cf3",
+        "android_client_info": {
+          "package_name": "com.example.pitchain"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvyZW7bELnSZETrKshipVanu3xVS3J0N4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

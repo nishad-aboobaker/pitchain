@@ -56,7 +56,6 @@ flutter run -t lib/main_partner.dart
    - Go to Firebase Console
    - Enable **Authentication** (Email/Password)
    - Enable **Cloud Firestore**
-   - Enable **Cloud Storage**
    - Enable **Cloud Messaging**
 
 4. **Update Firestore Security Rules**
@@ -78,23 +77,17 @@ flutter run -t lib/main_partner.dart
    }
    ```
 
-5. **Update Storage Rules**
-   ```javascript
-   rules_version = '2';
-   service firebase.storage {
-     match /b/{bucket}/o {
-       match /booking_images/{allPaths=**} {
-         allow read, write: if request.auth != null;
-       }
-     }
-   }
-   ```
-
-6. **Uncomment Firebase Initialization**
+5. **Uncomment Firebase Initialization**
    - In `lib/main_user.dart` and `lib/main_partner.dart`
    - Uncomment: `await Firebase.initializeApp();`
    - Add import: `import 'firebase_options.dart';`
    - Update to: `await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);`
+
+## 📦 Cloudinary Setup (Image Storage)
+
+This app uses **Cloudinary** for image storage instead of Firebase Storage for easier setup.
+
+See [CLOUDINARY_SETUP.md](CLOUDINARY_SETUP.md) for detailed step-by-step instructions.
 
 ### Android Setup
 Add to `android/app/build.gradle`:
@@ -138,7 +131,7 @@ lib/
 - `firebase_core` - Firebase initialization
 - `firebase_auth` - Authentication
 - `cloud_firestore` - Database
-- `firebase_storage` - File storage
+- `cloudinary_public` - Image storage (Cloudinary)
 - `firebase_messaging` - Push notifications
 - `geolocator` - Location services
 - `image_picker` - Image selection
